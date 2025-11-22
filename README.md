@@ -25,6 +25,16 @@
 
 应用启动时会创建已配置的持久目录与临时目录，并启动 APScheduler 定时任务（持久目录每日检查一次，临时目录每小时检查一次）以删除超过保留天数的文件以及空目录。
 
+## 简单测试
+
+确认服务已运行后，可执行以下命令测试上传接口：
+
+```bash
+python test.py --url http://127.0.0.1:8000/upload --path files --filename demo.txt --size 512 --download
+```
+
+脚本会向指定接口上传内存生成的文件，并在 `--download` 参数开启时验证返回的下载链接。
+
 ## API
 
 ### `POST /upload`
