@@ -12,7 +12,7 @@
    - `STORAGE_ROOT`：持久文件根目录；
    - `TMP_ROOT`：临时文件目录；
    - `BASE_URL`：对外访问域名（无需结尾 `/`）；
-   - `RETENTION_DAYS` 与 `TMP_RETENTION_DAYS`：文件保留天数；
+   - `RETENTION_DAYS` 与 `TMP_RETENTION_DAYS`：文件保留天数（`-1` 表示不清理）；
    - `UPLOAD_MAX_SIZE`：单个文件允许的最大字节数。
 3. 安装依赖：
    ```bash
@@ -100,5 +100,5 @@ server {
 ## 其他说明
 
 - 使用 APScheduler 的 `AsyncIOScheduler` 驱动定期清理，清理时会尝试删除空目录。
-- 将 `.env` 中的 `RETENTION_DAYS` 或 `TMP_RETENTION_DAYS` 设为 `0` 可在下次任务执行时清空对应目录。
+- 将 `.env` 中的 `RETENTION_DAYS` 设为 `-1` 可关闭长期目录清理；设置为 `0` 则会在下次任务执行时立即清空对应目录。
 - 若需修改上传大小限制或清理频率，可在代码中调整相应配置与调度间隔。

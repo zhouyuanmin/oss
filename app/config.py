@@ -15,7 +15,7 @@ class Settings(BaseModel):
     storage_root: Path = Field(...)
     tmp_root: Path = Field(...)
     base_url: HttpUrl = Field(...)
-    retention_days: int = Field(30, ge=0)
+    retention_days: int = Field(30, ge=-1)
     tmp_retention_days: int = Field(7, ge=0)
     upload_max_size: int = Field(50 * 1024 * 1024, ge=1)
 
