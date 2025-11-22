@@ -71,18 +71,18 @@ http://example.com/tmp/20251122/<uuid>.zip
 
 ```
 server {
-    listen 80;
-    server_name example.com;
+    listen 8080;
+    server_name file.myard.cn;
 
     client_max_body_size 50m;
 
     location /files/ {
-        alias /data/files/;
+        alias /root/data/files/;
         autoindex off;
     }
 
     location /tmp/ {
-        alias /data/tmp/;
+        alias /root/data/tmp/;
         autoindex off;
     }
 

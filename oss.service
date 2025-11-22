@@ -1,0 +1,13 @@
+[Unit]
+Description=Gunicorn instance to serve oss
+After=network.target
+
+[Service]
+User=root
+Group=root
+WorkingDirectory=/root/oss
+ExecStart=/root/oss/venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
